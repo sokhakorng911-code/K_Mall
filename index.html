@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Online</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="image/Home.jpg">
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+        rel="stylesheet"
+    />
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Welcome Home!</a>
+
+        <div id="cart-icon">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="cart-item-count">0</span>
+        </div>
+    </header>
+
+    <div class="cart">
+        <h2 class="cart-title">Place an order</h2>
+        <div class="cart-content">
+         <!--<div class="cart-box">
+                <img src="image/product_1.jpg" class="cart-img">
+                <div class="cart-detail">
+                    <h2 class="cart-product-title">Casual Black Polo</h2>
+                    <span class="cart-pice">$100</span>
+                    <div class="cart-quantity">
+                        <button id="decrement">-</button>
+                        <span class="number">1</span>
+                        <button id="increment">+</button>
+                    </div>
+                </div>
+                <i class="ri-delete-bin-line cart-remove"></i>
+            </div> -->
+
+            
+        </div>
+        <div class="total">
+            <div class="total-title">Total</div>
+            <div class="total-price">$0</div>
+        </div>
+        <button class="btn-buy">Buy Now</button>
+        <i class="ri-close-line" id="cart-close"></i>
+    </div>
+
+
+    <section class="shop">
+
+        <h1 class="section-title">Shop Products</h1>
+
+        <div class="product-content">
+
+            <!-- Product 1 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_1.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Casual Black Polo</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$45</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_T2.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Light Brown Blazer</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$70</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_3.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Brown T-shirt</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$20</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_T4.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Black Hooded Jacket</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$125</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_5.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Black T-shirt</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$35</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_6.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Maroon T-shirt</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$80</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_7.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">White T-shirt</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$62</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_T8.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">lack Hooded Jacket</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$70</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_11.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">White Graphic Hoodie</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$100</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_10.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Sage Green Hoodie</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$68</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_9.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Dark Grey Oversized Hoodie</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$70</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+
+            <div class="product-box">
+                <div class="img-box">
+                    <img src="image/product_2.jpg" alt="">
+                </div>
+
+                <h2 class="product-title">Black Oversized T-Shirt (Unisex)</h2>
+
+                <div class="price-and-cart">
+                    <span class="price">$80</span>
+                    <i class="ri-shopping-bag-line add-cart"></i>
+                </div>
+            </div>
+            
+
+        </div>
+
+    </section>
+    
+    <script src="srcipt.js"></script>
+</body>
+</html>

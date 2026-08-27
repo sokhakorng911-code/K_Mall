@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkwell & Nib — Fountain Pens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #16233f;
+        --ink-deep: #0d1729;
+        --paper: #f6f1e4;
+        --paper-dim: #ede6d3;
+        --gold: #c7a227;
+        --burgundy: #6e2430;
+        --teal: #2f5652;
+        --charcoal: #2a2620;
+        --line: rgba(22, 35, 63, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--charcoal);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      .display {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        margin: 0;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      /* ---------- NAV ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 40px;
+        background: rgba(246, 241, 228, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .brand svg {
+        width: 26px;
+        height: 26px;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        font-size: 14px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .nav-links a {
+        text-decoration: none;
+        opacity: 0.75;
+        transition: opacity 0.2s;
+      }
+      .nav-links a:hover {
+        opacity: 1;
+      }
+      .cart-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        border-radius: 2px;
+        padding: 10px 18px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .cart-btn:hover {
+        background: var(--ink-deep);
+      }
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--gold);
+        color: var(--ink-deep);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: scale(0);
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .cart-badge.show {
+        transform: scale(1);
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 110px 40px 90px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(199, 162, 39, 0.1),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .nib-draw {
+        width: 340px;
+        max-width: 80vw;
+        height: auto;
+        margin: 0 auto 18px;
+        display: block;
+      }
+      .nib-draw path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 900;
+        stroke-dashoffset: 900;
+        animation: draw 2.4s ease forwards 0.3s;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 64px);
+        line-height: 1.05;
+        font-style: italic;
+        opacity: 0;
+        animation: rise 0.8s ease forwards 1.8s;
+      }
+      .hero p {
+        margin: 18px auto 0;
+        max-width: 480px;
+        font-size: 16px;
+        color: rgba(246, 241, 228, 0.65);
+        opacity: 0;
+        animation: rise 0.8s ease forwards 2.1s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-cta {
+        display: inline-block;
+        margin-top: 34px;
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        padding: 13px 30px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 2px;
+        opacity: 0;
+        animation: rise 0.8s ease forwards 2.4s;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .hero-cta:hover {
+        background: var(--gold);
+        color: var(--ink-deep);
+      }
+
+      /* ---------- SHOP ---------- */
+      .shop {
+        padding: 90px 40px 60px;
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .shop-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 44px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 22px;
+      }
+      .shop-head h2 {
+        font-size: 38px;
+        font-style: italic;
+      }
+      .shop-head span {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 30px;
+      }
+      .card {
+        background: var(--paper-dim);
+        border: 1px solid var(--line);
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .card.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .card:hover {
+        box-shadow: 0 14px 30px -18px rgba(13, 23, 41, 0.4);
+        border-color: rgba(22, 35, 63, 0.3);
+      }
+      .card-art {
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(22, 35, 63, 0.035) 0 2px,
+          transparent 2px 14px
+        );
+        border-bottom: 1px solid var(--line);
+      }
+      .card-art svg {
+        width: 120px;
+        height: 60px;
+      }
+      .card-body {
+        padding: 22px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .tag {
+        align-self: flex-start;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        border-radius: 2px;
+        color: var(--paper);
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        font-size: 23px;
+        font-style: italic;
+        margin-bottom: 6px;
+      }
+      .card .desc {
+        font-size: 13.5px;
+        line-height: 1.55;
+        opacity: 0.68;
+        flex: 1;
+        margin-bottom: 18px;
+      }
+      .card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .price {
+        font-size: 16px;
+      }
+      .add-btn {
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        padding: 10px 16px;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .add-btn:hover {
+        background: var(--ink-deep);
+      }
+      .add-btn:active {
+        transform: scale(0.94);
+      }
+      .add-btn.added {
+        background: var(--teal);
+      }
+
+      /* ---------- CART DRAWER ---------- */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(13, 23, 41, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 50;
+      }
+      .overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 400px;
+        max-width: 90vw;
+        background: var(--paper);
+        box-shadow: -20px 0 40px rgba(13, 23, 41, 0.25);
+        z-index: 60;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+      .drawer-head {
+        padding: 24px 26px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .drawer-head h3 {
+        font-size: 24px;
+        font-style: italic;
+      }
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--charcoal);
+        opacity: 0.6;
+      }
+      .close-btn:hover {
+        opacity: 1;
+      }
+      .drawer-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 26px;
+      }
+      .empty-msg {
+        padding: 60px 0;
+        text-align: center;
+        opacity: 0.5;
+        font-size: 14px;
+      }
+      .item-row {
+        display: flex;
+        gap: 14px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .item-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 2px;
+        background: var(--paper-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .item-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+      .item-info {
+        flex: 1;
+      }
+      .item-info .name {
+        font-size: 15.5px;
+        font-weight: 500;
+        font-family: "Inter";
+        margin-bottom: 2px;
+      }
+      .item-info .unit {
+        font-size: 12px;
+        opacity: 0.55;
+      }
+      .item-ctrl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+      }
+      .qty button {
+        background: none;
+        border: none;
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+      }
+      .qty span {
+        width: 24px;
+        text-align: center;
+        font-size: 13px;
+      }
+      .remove-link {
+        background: none;
+        border: none;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.5;
+        text-decoration: underline;
+      }
+      .remove-link:hover {
+        opacity: 0.9;
+      }
+      .line-total {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .drawer-foot {
+        border-top: 1px solid var(--line);
+        padding: 22px 26px 26px;
+      }
+      .subtotal-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+      .subtotal-row .amount {
+        font-size: 19px;
+      }
+      .checkout-btn {
+        width: 100%;
+        background: var(--burgundy);
+        color: var(--paper);
+        border: none;
+        padding: 15px;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        transition: background 0.2s;
+      }
+      .checkout-btn:hover {
+        background: #5a1c26;
+      }
+      .checkout-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* ---------- TOAST / CONFIRM ---------- */
+      .toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        background: var(--ink-deep);
+        color: var(--paper);
+        padding: 14px 24px;
+        border-radius: 2px;
+        font-size: 13.5px;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        z-index: 80;
+        border-left: 3px solid var(--gold);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* ---------- DB VIEWER ---------- */
+      .db-btn {
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--charcoal);
+        border-radius: 2px;
+        padding: 9px 16px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .db-btn:hover {
+        border-color: var(--ink);
+        background: rgba(22, 35, 63, 0.04);
+      }
+      .db-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(13, 23, 41, 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+      }
+      .db-modal-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .db-modal {
+        background: var(--paper);
+        width: 720px;
+        max-width: 100%;
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        border-radius: 3px;
+        box-shadow: 0 30px 60px rgba(13, 23, 41, 0.35);
+        transform: translateY(16px);
+        opacity: 0;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+      .db-modal-overlay.open .db-modal {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .db-modal-head {
+        padding: 20px 26px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .db-modal-head h3 {
+        font-size: 22px;
+        font-style: italic;
+      }
+      .db-modal-head .sub {
+        font-size: 12px;
+        opacity: 0.5;
+        font-family: "JetBrains Mono", monospace;
+        margin-top: 3px;
+      }
+      .db-tabs {
+        display: flex;
+        gap: 2px;
+        padding: 0 26px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper-dim);
+      }
+      .db-tab {
+        background: none;
+        border: none;
+        padding: 12px 4px;
+        margin-right: 22px;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        opacity: 0.55;
+        border-bottom: 2px solid transparent;
+      }
+      .db-tab.active {
+        opacity: 1;
+        border-color: var(--gold);
+      }
+      .db-modal-body {
+        padding: 18px 26px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .db-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .db-table th {
+        text-align: left;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        opacity: 0.5;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .db-table td {
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+      }
+      .db-table tr:last-child td {
+        border-bottom: none;
+      }
+      .db-empty {
+        padding: 40px 0;
+        text-align: center;
+        opacity: 0.5;
+        font-size: 13px;
+      }
+      .db-modal-foot {
+        padding: 14px 26px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .db-note {
+        font-size: 11.5px;
+        opacity: 0.5;
+        line-height: 1.5;
+        max-width: 400px;
+      }
+      .db-clear-btn {
+        background: none;
+        border: 1px solid var(--burgundy);
+        color: var(--burgundy);
+        padding: 9px 14px;
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-radius: 2px;
+      }
+      .db-clear-btn:hover {
+        background: var(--burgundy);
+        color: var(--paper);
+      }
+      .db-close {
+        background: none;
+        border: none;
+        font-size: 22px;
+        line-height: 1;
+        opacity: 0.6;
+      }
+      .db-close:hover {
+        opacity: 1;
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        padding: 40px;
+        text-align: center;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.5;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        .nib-draw path {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav {
+          padding: 16px 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 80px 20px 60px;
+        }
+        .shop {
+          padding: 60px 20px 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M3 21L14 10M14 10L20 4C20.5 3.5 21.5 3.5 21 5C20.5 6.5 15 12 14 13L3 21Z"
+            stroke="#16233F"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Inkwell &amp; Nib
+      </div>
+      <div class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="#" onclick="return false;">About</a>
+        <a href="#" onclick="return false;">Journal</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button class="db-btn" id="dbToggle" aria-label="View database">
+          View Database
+        </button>
+        <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+          Cart
+          <span class="cart-badge mono" id="cartBadge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <svg class="nib-draw" viewBox="0 0 300 100" fill="none">
+        <path
+          d="M20 80 C 60 20, 120 20, 150 50 C 170 70, 200 30, 230 45 C 250 55, 260 40, 280 30"
+        />
+      </svg>
+      <h1>Every word deserves weight.</h1>
+      <p>
+        Hand-finished fountain pens, cut and balanced for the way you actually
+        write. Six nibs, one bench, no compromises.
+      </p>
+      <a href="#shop" class="hero-cta">Browse the bench</a>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="shop-head">
+        <h2>The Collection</h2>
+        <span id="itemCount">6 pens</span>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <footer>
+      Inkwell &amp; Nib — Cut by hand since no particular year · Cart data
+      stored locally in your browser
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Shopping cart">
+      <div class="drawer-head">
+        <h3>Your Cart</h3>
+        <button class="close-btn" id="closeDrawer" aria-label="Close cart">
+          &times;
+        </button>
+      </div>
+      <div class="drawer-items" id="drawerItems"></div>
+      <div class="drawer-foot">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span class="amount mono" id="subtotal">$0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+      </div>
+    </aside>
+
+    <div class="toast mono" id="toast"></div>
+
+    <div class="db-modal-overlay" id="dbOverlay">
+      <div class="db-modal">
+        <div class="db-modal-head">
+          <div>
+            <h3>Database</h3>
+            <div class="sub">indexedDB &middot; inkwellDB &middot; v1</div>
+          </div>
+          <button
+            class="db-close"
+            id="dbClose"
+            aria-label="Close database viewer"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="db-tabs">
+          <button class="db-tab active" data-store="cart">cart</button>
+          <button class="db-tab" data-store="orders">orders</button>
+        </div>
+        <div class="db-modal-body" id="dbBody"></div>
+        <div class="db-modal-foot">
+          <div class="db-note">
+            This is a real browser database (IndexedDB), scoped to this page in
+            your browser. Nothing is sent to a server.
+          </div>
+          <button class="db-clear-btn" id="dbClearStore">
+            Clear this table
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* =========================================================
+   DATA — product catalog
+========================================================= */
+      const PRODUCTS = [
+        {
+          id: "p1",
+          name: "Meridian",
+          nib: "Fine",
+          price: 88,
+          accent: "var(--teal)",
+          desc: "A slim brass body with a fine nib tuned for dense, small handwriting and long letters.",
+        },
+        {
+          id: "p2",
+          name: "Copperplate",
+          nib: "Medium",
+          price: 96,
+          accent: "var(--gold)",
+          desc: "Named for the script it favors. Warm ink flow, a touch of line variation on the downstroke.",
+        },
+        {
+          id: "p3",
+          name: "Obsidian",
+          nib: "Broad",
+          price: 112,
+          accent: "var(--burgundy)",
+          desc: "Matte black resin, a wet broad nib built for signatures and headlines rather than footnotes.",
+        },
+        {
+          id: "p4",
+          name: "Aurora Gold",
+          nib: "Medium",
+          price: 145,
+          accent: "var(--gold)",
+          desc: "14k gold nib with real spring. The pen people ask to hold, then reluctantly hand back.",
+        },
+        {
+          id: "p5",
+          name: "Sable",
+          nib: "Fine",
+          price: 79,
+          accent: "var(--teal)",
+          desc: "Our lightest everyday pen. Steel nib, cedar-toned barrel, disappears in a shirt pocket.",
+        },
+        {
+          id: "p6",
+          name: "Nocturne",
+          nib: "Broad",
+          price: 129,
+          accent: "var(--burgundy)",
+          desc: "Deep indigo ebonite. A generous broad nib that rewards slow, deliberate writing.",
+        },
+      ];
+
+      const nibIcon = () => `
+  <svg viewBox="0 0 120 60" fill="none">
+    <path d="M10 30 L70 30" stroke="#16233F" stroke-width="1.2" opacity="0.5"/>
+    <path d="M70 30 L110 12 L110 48 L70 30 Z" stroke="#16233F" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M92 22 L92 38" stroke="#16233F" stroke-width="1.2"/>
+  </svg>`;
+
+      const cartIcon = () => `
+  <svg viewBox="0 0 24 24" fill="none"><path d="M3 21L14 10M14 10L20 4C20.5 3.5 21.5 3.5 21 5C20.5 6.5 15 12 14 13L3 21Z" stroke="#16233F" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+
+      /* =========================================================
+   DATABASE LAYER — IndexedDB (real persistent browser database)
+   Stores: "cart"  { id, name, price, qty }
+           "orders"{ orderId (auto), items, total, placedAt }
+========================================================= */
+      const DB_NAME = "inkwellDB";
+      const DB_VERSION = 1;
+      let dbInstance = null;
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (dbInstance) return resolve(dbInstance);
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("cart")) {
+              db.createObjectStore("cart", { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains("orders")) {
+              db.createObjectStore("orders", {
+                keyPath: "orderId",
+                autoIncrement: true,
+              });
+            }
+          };
+          req.onsuccess = (e) => {
+            dbInstance = e.target.result;
+            resolve(dbInstance);
+          };
+          req.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      async function dbGetAllCart() {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("cart", "readonly");
+          const req = tx.objectStore("cart").getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbPutCartItem(item) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("cart", "readwrite");
+          tx.objectStore("cart").put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbDeleteCartItem(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("cart", "readwrite");
+          tx.objectStore("cart").delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbClearCart() {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("cart", "readwrite");
+          tx.objectStore("cart").clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbGetAllFrom(storeName) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbClearStore(storeName) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbSaveOrder(order) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("orders", "readwrite");
+          tx.objectStore("orders").add(order);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      /* =========================================================
+   STATE + RENDER
+========================================================= */
+      let cart = []; // in-memory mirror of the "cart" store: [{id,name,price,qty}]
+
+      function money(n) {
+        return "$" + n.toFixed(2);
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("productGrid");
+        grid.innerHTML = PRODUCTS.map(
+          (p) => `
+    <div class="card" data-id="${p.id}">
+      <div class="card-art">${nibIcon()}</div>
+      <div class="card-body">
+        <span class="tag" style="background:${p.accent}">${p.nib} Nib</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="card-foot">
+          <span class="price mono">${money(p.price)}</span>
+          <button class="add-btn" data-id="${p.id}">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  `,
+        ).join("");
+
+        // scroll reveal
+        const cards = grid.querySelectorAll(".card");
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry, i) => {
+              if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add("in"), i * 60);
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+        cards.forEach((c) => io.observe(c));
+
+        grid.addEventListener("click", (e) => {
+          const btn = e.target.closest(".add-btn");
+          if (!btn) return;
+          addToCart(btn.dataset.id);
+          btn.textContent = "Added";
+          btn.classList.add("added");
+          setTimeout(() => {
+            btn.textContent = "Add to cart";
+            btn.classList.remove("added");
+          }, 900);
+        });
+      }
+
+      function renderCart() {
+        const container = document.getElementById("drawerItems");
+        const badge = document.getElementById("cartBadge");
+        const subtotalEl = document.getElementById("subtotal");
+        const checkoutBtn = document.getElementById("checkoutBtn");
+
+        const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+        badge.textContent = totalQty;
+        badge.classList.toggle("show", totalQty > 0);
+
+        if (cart.length === 0) {
+          container.innerHTML = `<div class="empty-msg">Your cart is empty.<br>Add a pen from the collection.</div>`;
+          checkoutBtn.disabled = true;
+        } else {
+          container.innerHTML = cart
+            .map(
+              (item) => `
+      <div class="item-row" data-id="${item.id}">
+        <div class="item-icon">${nibIcon()}</div>
+        <div class="item-info">
+          <div class="name">${item.name}</div>
+          <div class="unit mono">${money(item.price)} each</div>
+          <div class="item-ctrl">
+            <div class="qty">
+              <button class="qty-minus" data-id="${item.id}">&minus;</button>
+              <span>${item.qty}</span>
+              <button class="qty-plus" data-id="${item.id}">+</button>
+            </div>
+            <span class="line-total mono">${money(item.price * item.qty)}</span>
+          </div>
+          <button class="remove-link" data-id="${item.id}">Remove</button>
+        </div>
+      </div>
+    `,
+            )
+            .join("");
+          checkoutBtn.disabled = false;
+        }
+
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        subtotalEl.textContent = money(subtotal);
+      }
+
+      /* =========================================================
+   CART ACTIONS (write-through to IndexedDB)
+========================================================= */
+      async function addToCart(id) {
+        const product = PRODUCTS.find((p) => p.id === id);
+        const existing = cart.find((i) => i.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            qty: 1,
+          });
+        }
+        const saved = cart.find((i) => i.id === id);
+        await dbPutCartItem(saved);
+        renderCart();
+        showToast(`${product.name} added to cart`);
+      }
+
+      async function changeQty(id, delta) {
+        const item = cart.find((i) => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter((i) => i.id !== id);
+          await dbDeleteCartItem(id);
+        } else {
+          await dbPutCartItem(item);
+        }
+        renderCart();
+      }
+
+      async function removeItem(id) {
+        cart = cart.filter((i) => i.id !== id);
+        await dbDeleteCartItem(id);
+        renderCart();
+      }
+
+      async function checkout() {
+        if (cart.length === 0) return;
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const order = {
+          items: cart.map((i) => ({
+            id: i.id,
+            name: i.name,
+            price: i.price,
+            qty: i.qty,
+          })),
+          total,
+          placedAt: new Date().toISOString(),
+        };
+        await dbSaveOrder(order);
+        await dbClearCart();
+        cart = [];
+        renderCart();
+        closeDrawer();
+        showToast(
+          `Order placed — ${money(total)}. Saved to your local order history.`,
+        );
+      }
+
+      /* =========================================================
+   UI WIRING
+========================================================= */
+      const drawer = document.getElementById("drawer");
+      const overlay = document.getElementById("overlay");
+
+      function openDrawer() {
+        drawer.classList.add("open");
+        overlay.classList.add("open");
+      }
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        overlay.classList.remove("open");
+      }
+
+      document
+        .getElementById("cartToggle")
+        .addEventListener("click", openDrawer);
+      document
+        .getElementById("closeDrawer")
+        .addEventListener("click", closeDrawer);
+      overlay.addEventListener("click", closeDrawer);
+
+      document.getElementById("drawerItems").addEventListener("click", (e) => {
+        const id = e.target.dataset.id;
+        if (!id) return;
+        if (e.target.classList.contains("qty-plus")) changeQty(id, 1);
+        if (e.target.classList.contains("qty-minus")) changeQty(id, -1);
+        if (e.target.classList.contains("remove-link")) removeItem(id);
+      });
+
+      document
+        .getElementById("checkoutBtn")
+        .addEventListener("click", checkout);
+
+      let toastTimer;
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      /* =========================================================
+   DATABASE VIEWER
+========================================================= */
+      const dbOverlay = document.getElementById("dbOverlay");
+      const dbBody = document.getElementById("dbBody");
+      let activeStore = "cart";
+
+      async function renderDbTable(storeName) {
+        const rows = await dbGetAllFrom(storeName);
+
+        if (rows.length === 0) {
+          dbBody.innerHTML = `<div class="db-empty">The "${storeName}" table is empty.</div>`;
+          return;
+        }
+
+        if (storeName === "cart") {
+          dbBody.innerHTML = `
+      <table class="db-table">
+        <thead><tr><th>id</th><th>name</th><th>price</th><th>qty</th></tr></thead>
+        <tbody>
+          ${rows.map((r) => `<tr><td>${r.id}</td><td>${r.name}</td><td>${money(r.price)}</td><td>${r.qty}</td></tr>`).join("")}
+        </tbody>
+      </table>`;
+        } else {
+          dbBody.innerHTML = `
+      <table class="db-table">
+        <thead><tr><th>orderId</th><th>items</th><th>total</th><th>placedAt</th></tr></thead>
+        <tbody>
+          ${rows
+            .map(
+              (r) => `
+            <tr>
+              <td>${r.orderId}</td>
+              <td>${r.items.map((i) => `${i.name} &times;${i.qty}`).join(", ")}</td>
+              <td>${money(r.total)}</td>
+              <td>${new Date(r.placedAt).toLocaleString()}</td>
+            </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>`;
+        }
+      }
+
+      function openDbModal() {
+        dbOverlay.classList.add("open");
+        renderDbTable(activeStore);
+      }
+      function closeDbModal() {
+        dbOverlay.classList.remove("open");
+      }
+
+      document
+        .getElementById("dbToggle")
+        .addEventListener("click", openDbModal);
+      document
+        .getElementById("dbClose")
+        .addEventListener("click", closeDbModal);
+      dbOverlay.addEventListener("click", (e) => {
+        if (e.target === dbOverlay) closeDbModal();
+      });
+
+      document.querySelectorAll(".db-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".db-tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeStore = tab.dataset.store;
+          renderDbTable(activeStore);
+        });
+      });
+
+      document
+        .getElementById("dbClearStore")
+        .addEventListener("click", async () => {
+          await dbClearStore(activeStore);
+          if (activeStore === "cart") {
+            cart = [];
+            renderCart();
+          }
+          renderDbTable(activeStore);
+          showToast(`Cleared the "${activeStore}" table`);
+        });
+
+      /* =========================================================
+   INIT
+========================================================= */
+      (async function init() {
+        renderProducts();
+        try {
+          cart = await dbGetAllCart();
+        } catch (err) {
+          console.error(
+            "IndexedDB unavailable, starting with an empty cart",
+            err,
+          );
+          cart = [];
+        }
+        renderCart();
+      })();
+    </script>
+  </body>
+</html>
